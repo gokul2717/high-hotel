@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-secondary: #A34E14;
+  --color-on-secondary: #FFFFFF;
+  --color-accent: #1B5E43;
+  --color-on-accent: #FFFFFF;
+  --color-veg-badge: #1B5E43;
+  --color-non-veg-badge: #B91C1C;
+  --color-success: #1B5E43;
+  --color-on-success: #FFFFFF;
+  --color-danger: #B91C1C;
+  --color-on-danger: #FFFFFF;
+  --color-footer-bg: #14241D;
+  --color-footer-text: #F5F8F6;
+  --color-light-primary: #1B5E43;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-dark: #12402D;
+  --color-light-on-primary-dark: #FFFFFF;
+  --color-light-background: #F5F8F6;
+  --color-light-on-background: #14241D;
+  --color-light-surface: #FFFFFF;
+  --color-light-on-surface: #14241D;
+  --color-light-surface-container-low: #F5F8F6;
+  --color-light-surface-container: #E9F0EC;
+  --color-light-on-surface-variant: #52665C;
+  --color-light-outline: #52665C;
+  --color-light-outline-variant: #D8E4DD;
+  --color-light-error: #B91C1C;
+  --color-light-on-error: #FFFFFF;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-headline: "Cormorant Garamond", Georgia, serif;
+  --font-title: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-label: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.header-gradient {
+  background: linear-gradient(135deg, #12402D 0%, #1B5E43 65%, #7A4419 100%);
+}
+
+.hero-overlay {
+  background: linear-gradient(135deg, rgba(16, 36, 26, 0.94) 0%, rgba(27, 94, 67, 0.88) 65%, rgba(122, 68, 25, 0.85) 100%);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,149 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isSignedIn()
+        && request.auth.token.email == 'blackmonster805@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin()
+        || (isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidMenuItem(data) {
+      return data.keys().hasAll(['name', 'description', 'price', 'veg', 'session', 'image', 'createdBy', 'createdAt'])
+        && data.keys().hasOnly(['name', 'description', 'price', 'veg', 'session', 'image', 'createdBy', 'createdAt'])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 240
+        && data.price is number && data.price > 0 && data.price <= 100000
+        && data.veg is bool
+        && data.session is string && data.session in ['breakfast', 'lunch', 'dinner']
+        && data.image is string && data.image.size() >= 1 && data.image.size() <= 1000
+        && data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128
+        && data.createdAt is timestamp;
+    }
+
+    function isValidMenuOverride(data) {
+      return data.keys().hasAll(['hidden', 'session', 'updatedBy', 'updatedAt'])
+        && data.keys().hasOnly(['hidden', 'session', 'updatedBy', 'updatedAt'])
+        && data.hidden is bool
+        && data.session is string && data.session in ['breakfast', 'lunch', 'dinner']
+        && data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBill(data) {
+      return data.keys().hasAll(['billNumber', 'subtotal', 'gstAmount', 'totalAmount', 'itemCount', 'items', 'createdBy', 'createdAt'])
+        && data.keys().hasOnly(['billNumber', 'subtotal', 'gstAmount', 'totalAmount', 'itemCount', 'items', 'createdBy', 'createdAt'])
+        && data.billNumber is string && data.billNumber.size() >= 1 && data.billNumber.size() <= 40
+        && data.subtotal is number && data.subtotal > 0 && data.subtotal <= 1000000
+        && data.gstAmount is number && data.gstAmount >= 0 && data.gstAmount <= 100000
+        && data.totalAmount is number && data.totalAmount > 0 && data.totalAmount <= 1100000
+        && data.itemCount is number && data.itemCount >= 1 && data.itemCount <= 500
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 50
+        && data.items[0] is map
+        && data.items[0].keys().hasAll(['id', 'name', 'price', 'qty'])
+        && data.items[0].keys().hasOnly(['id', 'name', 'price', 'qty', 'session'])
+        && data.items[0].id is string && data.items[0].id.size() >= 1 && data.items[0].id.size() <= 128
+        && data.items[0].name is string && data.items[0].name.size() >= 1 && data.items[0].name.size() <= 120
+        && data.items[0].price is number && data.items[0].price > 0
+        && data.items[0].qty is number && data.items[0].qty >= 1 && data.items[0].qty <= 10
+        && data.createdBy is string && data.createdBy.size() >= 1 && data.createdBy.size() <= 128
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAdminUser(data, adminUid) {
+      return data.keys().hasAll(['uid', 'email', 'addedBy', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'addedBy', 'createdAt'])
+        && data.uid is string && data.uid == adminUid && data.uid.size() >= 1 && data.uid.size() <= 128
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.addedBy is string && data.addedBy.size() >= 1 && data.addedBy.size() <= 128
+        && data.createdAt is timestamp;
+    }
+
+    // Menu Items: public read for restaurant menu, Admin-only write
+    match /menuItems/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if existing().session in ['breakfast', 'lunch', 'dinner'];
+      allow create: if isValidId(itemId)
+        && isAdmin()
+        && isValidMenuItem(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(itemId)
+        && isAdmin()
+        && isValidMenuItem(incoming())
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'price', 'veg', 'session', 'image']);
+      allow delete: if isValidId(itemId) && isAdmin();
+    }
+
+    // Menu Overrides: public read for hidden built-in dishes, Admin-only write
+    match /menuOverrides/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if existing().session in ['breakfast', 'lunch', 'dinner'];
+      allow create: if isValidId(itemId)
+        && isAdmin()
+        && isValidMenuOverride(incoming())
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(itemId)
+        && isAdmin()
+        && isValidMenuOverride(incoming())
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['hidden', 'updatedBy', 'updatedAt']);
+      allow delete: if isValidId(itemId) && isAdmin();
+    }
+
+    // Bills: Admin-only read, list, create, delete
+    match /bills/{billId} {
+      allow get: if isValidId(billId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(billId)
+        && isAdmin()
+        && isValidBill(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(billId) && isAdmin();
+    }
+
+    // Admins: Admin-only management; users may check their own doc existence
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && isSignedIn() && (request.auth.uid == adminUid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(adminUid)
+        && isAdmin()
+        && isValidAdminUser(incoming(), adminUid)
+        && incoming().addedBy == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(adminUid) && isAdmin();
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Spice Route Indian Hotel",
+  "description": "Authentic South Indian hotel. Order breakfast, lunch, and dinner with instant 5% GST billing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

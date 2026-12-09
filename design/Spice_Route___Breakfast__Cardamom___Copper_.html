@@ -1,0 +1,559 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breakfast Menu &amp; Billing — Spice Route Indian Hotel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1ad4290b0826c833===../../design-systems/dinner-cardamom/tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'secondary': '#A34E14',
+        'on-secondary': '#FFFFFF',
+        'accent': '#1B5E43',
+        'on-accent': '#FFFFFF',
+        'veg-badge': '#1B5E43',
+        'non-veg-badge': '#B91C1C',
+        'success': '#1B5E43',
+        'on-success': '#FFFFFF',
+        'danger': '#B91C1C',
+        'on-danger': '#FFFFFF',
+        'footer-bg': '#14241D',
+        'footer-text': '#F5F8F6',
+        'light-primary': '#1B5E43',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-dark': '#12402D',
+        'light-on-primary-dark': '#FFFFFF',
+        'light-background': '#F5F8F6',
+        'light-on-background': '#14241D',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#14241D',
+        'light-surface-container-low': '#F5F8F6',
+        'light-surface-container': '#E9F0EC',
+        'light-on-surface-variant': '#52665C',
+        'light-outline': '#52665C',
+        'light-outline-variant': '#D8E4DD',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'serif'],
+        'headline': ['"Cormorant Garamond"', 'serif'],
+        'title': ['"Cormorant Garamond"', 'serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['42px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .header-gradient { background: linear-gradient(135deg, #12402D 0%, #1B5E43 65%, #7A4419 100%); }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-30 min-h-[72px] header-gradient text-light-on-primary shadow-sm flex items-center">
+      <div class="max-w-7xl mx-auto w-full px-gutter-md lg:px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <a href="../spice-route-home/Home.html" class="flex items-center gap-gutter-sm shrink-0">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <circle cx="18" cy="18" r="17" fill="#FFF8EC" fill-opacity="0.18" stroke="#FFF8EC" stroke-width="1.5"></circle>
+            <path d="M23 11C23 11 21 15 16 19C12 22.2 11 25 11 25C11 25 14.5 24.5 18.5 21.5C22.5 18.5 24.5 14 23 11Z" fill="#FFF8EC"></path>
+            <path d="M23 11C23.5 9.5 25 8.5 26 8.5" stroke="#FFF8EC" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-headline-md text-light-on-primary tracking-tight" data-design-text-token="headline-md">Spice Route</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../spice-route-home/Home.html" class="font-label text-label-lg text-light-on-primary hover:underline py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="Breakfast.html" aria-current="page" class="font-label text-label-lg text-light-on-primary border-b-2 border-light-on-primary py-gutter-xs" data-design-text-token="label-lg">Breakfast</a>
+          <a href="../spice-route-lunch/Lunch.html" class="font-label text-label-lg text-light-on-primary hover:underline py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">Lunch</a>
+          <a href="../spice-route-dinner/Dinner.html" class="font-label text-label-lg text-light-on-primary hover:underline py-gutter-xs transition-colors duration-state-change" data-design-text-token="label-lg">Dinner</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#billing-panel" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-primary font-label text-label-lg" aria-label="Jump to billing panel">
+            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Bill</span>
+            <span id="header-cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">0</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded text-light-on-primary hover:bg-light-on-primary/15" aria-label="Toggle navigation menu" aria-expanded="false">
+            <i class="fa-solid fa-bars text-title-lg" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav" class="hidden md:hidden bg-light-primary-dark text-light-on-primary px-gutter-md py-gutter-md border-t border-light-on-primary/20">
+        <nav class="flex flex-col gap-gutter-sm">
+          <a href="../spice-route-home/Home.html" class="font-label text-label-lg text-light-on-primary py-gutter-xs" data-design-text-token="label-lg">Home</a>
+          <a href="Breakfast.html" class="font-label text-label-lg text-light-on-primary py-gutter-xs" data-design-text-token="label-lg">Breakfast</a>
+          <a href="../spice-route-lunch/Lunch.html" class="font-label text-label-lg text-light-on-primary py-gutter-xs" data-design-text-token="label-lg">Lunch</a>
+          <a href="../spice-route-dinner/Dinner.html" class="font-label text-label-lg text-light-on-primary py-gutter-xs" data-design-text-token="label-lg">Dinner</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content: Menu Grid + Sticky 320px Billing Panel -->
+    <main class="flex-1 max-w-7xl mx-auto w-full px-gutter-md lg:px-page-margin py-gutter-xl pb-24">
+      <div class="flex flex-col lg:flex-row items-start gap-gutter-xl">
+
+        <!-- Left: Breakfast Menu Grid -->
+        <section class="flex-1 w-full flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 class="font-headline text-display-lg text-light-on-surface" data-design-text-token="display-lg">Breakfast Menu</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Served fresh daily from 7:00 AM – 11:00 AM · All items 100% Vegetarian.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span id="dish-count-badge" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface border border-light-outline-variant font-label text-label-md text-light-primary" data-design-text-token="label-md">8 Breakfast Items</span>
+              <button id="open-add-dish-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-dark transition-colors duration-state-change">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg">Add New Dish</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Populated by script -->
+          </div>
+        </section>
+
+        <!-- Right: Sticky 320px Live Billing Panel -->
+        <aside id="billing-panel" class="w-full lg:w-[320px] shrink-0 lg:sticky lg:top-[86px] bg-light-surface border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <i class="fa-solid fa-file-invoice text-light-primary text-title-lg" aria-hidden="true"></i>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Live Bill</h2>
+            </div>
+            <button id="clear-cart-btn" type="button" class="font-label text-label-md text-danger hover:underline" data-design-text-token="label-md">Clear Cart</button>
+          </header>
+
+          <!-- Cart Items -->
+          <div id="cart-items-container" class="flex flex-col gap-gutter-sm min-h-[120px]">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Totals -->
+          <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Subtotal</span>
+              <span id="bill-subtotal" class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">₹0.00</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">GST (5%)</span>
+              <span id="bill-gst" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">₹0.00</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm mt-gutter-xs border-t border-light-outline-variant">
+              <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Grand Total</span>
+              <span id="bill-total" class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">₹0.00</span>
+            </div>
+          </div>
+
+          <button id="checkout-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-dark transition-colors duration-state-change disabled:bg-light-surface-container disabled:text-light-on-surface-variant disabled:border disabled:border-light-outline-variant disabled:cursor-not-allowed">
+            <i class="fa-solid fa-check-to-slot" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Checkout &amp; Print Bill</span>
+          </button>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-footer-bg text-footer-text py-section">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-lg text-footer-text" data-design-text-token="title-lg">Spice Route Indian Hotel</h3>
+          <p class="font-body text-body-sm text-footer-text/80" data-design-text-token="body-sm">Authentic South Indian breakfast, lunch meals, and evening tiffin.</p>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-lg text-footer-text" data-design-text-token="title-lg">Quick Links</h3>
+          <nav class="flex flex-col gap-gutter-xs">
+            <a href="../spice-route-home/Home.html" class="font-body text-body-sm text-footer-text/80 hover:text-footer-text" data-design-text-token="body-sm">Home</a>
+            <a href="Breakfast.html" class="font-body text-body-sm text-footer-text/80 hover:text-footer-text" data-design-text-token="body-sm">Breakfast Menu</a>
+            <a href="../spice-route-lunch/Lunch.html" class="font-body text-body-sm text-footer-text/80 hover:text-footer-text" data-design-text-token="body-sm">Lunch Menu</a>
+            <a href="../spice-route-dinner/Dinner.html" class="font-body text-body-sm text-footer-text/80 hover:text-footer-text" data-design-text-token="body-sm">Dinner Menu</a>
+          </nav>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-title-lg text-footer-text" data-design-text-token="title-lg">Contact</h3>
+          <p class="font-body text-body-sm text-footer-text/80" data-design-text-token="body-sm">42 Cathedral Road, Chennai 600086</p>
+          <p class="font-body text-body-sm text-footer-text/80" data-design-text-token="body-sm">Phone: +91 44 2815 4321</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Printable Bill Checkout Modal -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-footer-bg/70 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-light-surface border border-light-outline-variant rounded-lg max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md shadow-lg">
+      <header class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant">
+        <div>
+          <h2 id="modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Spice Route Bill Receipt</h2>
+          <p id="modal-timestamp" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm"></p>
+        </div>
+        <button id="close-modal-btn" type="button" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container" aria-label="Close receipt modal">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </header>
+      <div id="modal-items" class="flex flex-col gap-gutter-xs max-h-60 overflow-y-auto"></div>
+      <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+        <div class="flex justify-between font-body text-body-sm text-light-on-surface-variant"><span>Subtotal</span><span id="modal-subtotal" class="tabular-nums"></span></div>
+        <div class="flex justify-between font-body text-body-sm text-light-on-surface-variant"><span>GST (5%)</span><span id="modal-gst" class="tabular-nums"></span></div>
+        <div class="flex justify-between font-headline text-title-lg text-light-primary pt-gutter-xs border-t border-light-outline-variant"><span>Grand Total</span><span id="modal-total" class="tabular-nums"></span></div>
+      </div>
+      <button id="confirm-bill-btn" type="button" class="w-full py-gutter-sm rounded bg-success text-on-success font-label text-label-lg">
+        <span data-design-text-token="label-lg">Confirm &amp; Start New Bill</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Add New Dish Modal -->
+  <div id="add-dish-modal" class="hidden fixed inset-0 z-50 bg-footer-bg/70 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="add-dish-title">
+    <form id="add-dish-form" class="bg-light-surface border border-light-outline-variant rounded-lg max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md shadow-lg">
+      <header class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant">
+        <h2 id="add-dish-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Add New Breakfast Dish</h2>
+        <button id="close-add-dish-btn" type="button" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container" aria-label="Close add dish modal">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </header>
+      <div class="flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Dish Name</span>
+          <input id="new-dish-name" type="text" required placeholder="e.g. Ghee Masala Dosa" class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Description</span>
+          <input id="new-dish-desc" type="text" required placeholder="e.g. Crisp golden dosa roasted in pure ghee with potato masala" class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Price (₹)</span>
+            <input id="new-dish-price" type="number" min="1" required placeholder="65" class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Category</span>
+            <select id="new-dish-veg" class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+              <option value="true">Veg</option>
+              <option value="false">Non-Veg</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <button type="submit" class="w-full py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-dark transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Save Dish to Menu</span>
+      </button>
+    </form>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-gutter-lg py-gutter-sm rounded-full bg-footer-bg text-footer-text font-label text-label-md shadow-md"></div>
+
+  <script data-stitch-original-script="e14d9965e0a2e0f9===../../images/photo_idly.jpg|||71a0ddc825a184c2===../../images/photo_sambar.jpg|||3109958020754ccd===../../images/photo_chutney.jpg|||67b7b71e3fa0e917===../../images/photo_vada.jpg|||d0dd25348ed95f10===../../images/photo_dosa.jpg|||5197a6e10383a394===../../images/photo_pongal.jpg|||26e35483cab8ca45===../../images/photo_poori.jpg|||e0f63ec267e19cd3===../../images/photo_kizangu.jpg|||e14d9965e0a2e0f9===../../images/photo_idly.jpg|||d0dd25348ed95f10===../../images/photo_dosa.jpg">
+    (function () {
+      const MENU_ITEMS = [
+        { id: 'b1', name: 'Idly (2 pcs)', description: 'Steamed rice cakes, soft and fluffy', price: 30, veg: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrC5nx9ipgNABRAIne7ry01TqE24wTnDviA1zYteFWRIEquy-wZ1OpnH7UB_OMF0MvS0QhpGtnxCopfIt-EaN8-FW-1RwhbXsiz0g7-W1eZJiY8IkNMgaddKeAZsIyJdkpOEiiw3jW0vnbKVdSavnPW2Urr5NyYStBuhi4byOYeUBTlmPugXCqxD0u_s87PtkDfoT8e3j834kqB01QIOsKnalN470gAKtFyCpBXi-W_bc8Odhg' },
+        { id: 'b2', name: 'Sambar', description: 'Lentil stew with drumstick & tamarind', price: 25, veg: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrAnGjrAqywb9aRxw3mRT1Gtzmkai66SWj7Uc9n6WM_EMbXvSf5U9Uv2JVzpyYuxTwuZD3GiTfNXuzkIluKNdnl5J8NvhPeZtCGQx9--3EBSBstJPnpekD87W7W4Srgh4nEFX4OuHsMAxqToyoFm3_WR5H5PJC2rVWJO2foPnnHoj4tXTv7VY5euxqcMJXbH2SQKgTF7UkBKG1lVFCq3uHei7bMActT87CSDnvi8IgJg25dS6iViZg' },
+        { id: 'b3', name: 'Chutney', description: 'Fresh coconut chutney with curry leaves', price: 15, veg: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrAZVtoQ-zOTqvUZZrjQpjMRkDzJkcxJwDOEF2ybGUuyVcIv4Gg37I2daEe82widrjFfvNjp_zDbNmYg81tHUwP_l1QEQ2oWFgeRQuPe0QnhGiZDFkebrRefFyWFLFbijtwJP0QpxKOH-Y6--pL1I8ilLhwp0iHtxo0rje7cQ4kiucytoJuAGRI14HMM0f5aLJ1fjYaqxeE7uFvii0Qs8FE0w5W-Y5IxhOdJV_WN_HlL0ZH2aFqCftr7' },
+        { id: 'b4', name: 'Medu Vada (2 pcs)', description: 'Crispy lentil doughnuts', price: 35, veg: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrDael18jFR2IybgrCzympRJHg7n5xwUlCBa0Bc5lqigmgsXVFW3wLB_67wq__xjM9TaMcp9zkulF1gWnpAiLd_YL7HXs-DNLcIWuo_tYHyJCTIiOVy9aksbp34hd9WnbQY28Sm9S7nOuKs97AhpGF1OA2bz_D7ZswvW_ti2O27f--pRDddbSpwVV7H-f6uQYfAk3FN5qAol-ChE-nBPGPNjTkiMHuM0-x6qhpeWhxxlVkpy0ZU' },
+        { id: 'b5', name: 'Plain Dosa', description: 'Thin crispy rice crepe', price: 40, veg: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrCaHKTX8SGj-zD1kTnPPu796yzyp-dZThS37yQRHj__wm3vIYZ1tzOftn6qCLbVAy_u3JYHndslCJHhWuLChOhhFWWA7gTvnHKTLqj-DnE4aiXq-866sxQwZGO_0dFnNrhHgTP68B0N5YsbLTdUroLfq-BsAEIB77pMq2K10WU8H7Qdz-9SVj8adFVCwC-FPxQbt4FEyCsd-cTUglwGIpGU3PUzDN6CJQ8mqttzIXOsMNSDaAM' },
+        { id: 'b6', name: 'Ven Pongal', description: 'Rice & moong dal with ghee, pepper, cashew', price: 50, veg: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrBYdLzouYS6kY0xGZFWAonYHjaOdCuu8uXRpIxC4iRZI_IrIJLEG15k3vRCPKP3Jv62O4dq5d5mapPbQgk7pc55aJRQtfP7B9jQKUIYqhoc11-MUWwvALJ0qSS568jc7nopYEhk6WTk0AMxrBGxgnkocsLJu_LDKyt-9MuDZReKWlkYVsEmYVE95WkpB9lXE4tF3wgIVIqk-suH3gbD319-7_mUrW9JNWPUJWOADN_Niv34sXyj' },
+        { id: 'b7', name: 'Poori (2 pcs)', description: 'Puffed deep-fried wheat bread', price: 40, veg: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrB26iHwY6giy39ib-KyLFZpimaRUQLaJNGzdC5GCJAmxkSIV6-8fNL5I3zgOM-xa0WW0nyzcfQAc8Uc84Q4RVsLMaHozyZX4Vbb7m-3raSWIZPqe_CF58l6PhRXpm6e8usbT1rsipCRtJ4scTikAXeNlFxmQBho7w9CE2vqvOfIU8v0blVWsG684-1aqt5pNibFTOLm2gegGsz9Hn0jM9Ej8DNW9OPx2YewEOb-u8cRL_LOpsKf' },
+        { id: 'b8', name: 'Kizangu (Gravy)', description: 'Spiced potato gravy with onions', price: 45, veg: true, image: 'https://lh3.googleusercontent.com/aida/ALJJyrDIz87ENN_gaykm2vLeiMHgirXL-UEbDGWLL_oFlKnNwhHlv18bQ1_xtQGPhISsCEcPKR93oiEVh_HUGNE_NuFVPKDF4SwVhcXWKORRJckqQO7QueoGgTKP8c73cRdjx5jTXk2nRHSFNYTuq4OszOL17DayA47IJKuZJl8KpLdcCQ4N5DNxIBc1E39BsbvwrYg8RCZgfwO8fZXVFpA4jKFeBtMcF5yoSJjTZJNt1_3ndbsOmBrybx62' }
+      ];
+
+      const MAX_QTY = 10;
+      const cardCounts = {};
+      MENU_ITEMS.forEach(function (i) { cardCounts[i.id] = 1; });
+
+      function loadCart() {
+        try {
+          const raw = localStorage.getItem('spice_route_cart');
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) { return []; }
+      }
+
+      function saveCart(cart) {
+        try { localStorage.setItem('spice_route_cart', JSON.stringify(cart)); } catch (e) {}
+      }
+
+      let cart = loadCart();
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.add('hidden'); }, 2000);
+      }
+
+      function formatINR(val) {
+        return '₹' + val.toFixed(2);
+      }
+
+      function renderMenu() {
+        const grid = document.getElementById('menu-grid');
+        grid.innerHTML = '';
+        MENU_ITEMS.forEach(function (item) {
+          const card = document.createElement('article');
+          card.className = 'bg-light-surface border border-light-outline-variant rounded-lg p-gutter-md shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-state-change flex flex-col justify-between gap-gutter-md';
+          card.innerHTML =
+            '<div class="flex items-start gap-gutter-sm">' +
+              '<img src="' + item.image + '" alt="' + item.name + '" class="w-16 h-16 shrink-0 rounded object-cover border border-light-outline-variant">' +
+              '<div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">' +
+                '<div class="flex items-center justify-between gap-gutter-xs">' +
+                  '<span class="inline-flex items-center gap-gutter-xs font-label text-label-md ' + (item.veg ? 'text-veg-badge' : 'text-non-veg-badge') + '">' +
+                    '<span class="w-2.5 h-2.5 rounded-full ' + (item.veg ? 'bg-veg-badge' : 'bg-non-veg-badge') + '"></span>' +
+                    (item.veg ? 'Veg' : 'Non-Veg') +
+                  '</span>' +
+                  '<span class="font-headline text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">₹' + item.price + '</span>' +
+                '</div>' +
+                '<h3 class="font-headline text-body-lg font-semibold text-light-on-surface leading-snug" data-design-text-token="body-lg">' + item.name + '</h3>' +
+                '<p class="font-body text-body-sm text-light-on-surface-variant line-clamp-2" data-design-text-token="body-sm">' + item.description + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">' +
+              '<div class="inline-flex items-center border border-light-outline-variant rounded bg-light-surface-container-low">' +
+                '<button type="button" data-dec="' + item.id + '" class="px-gutter-sm py-gutter-xs text-light-on-surface hover:bg-light-surface-container font-label text-label-lg" aria-label="Decrease quantity">-</button>' +
+                '<span id="qty-' + item.id + '" class="px-gutter-sm font-label text-label-md text-light-on-surface tabular-nums">' + cardCounts[item.id] + '</span>' +
+                '<button type="button" data-inc="' + item.id + '" class="px-gutter-sm py-gutter-xs text-light-on-surface hover:bg-light-surface-container font-label text-label-lg" aria-label="Increase quantity">+</button>' +
+              '</div>' +
+              '<button type="button" data-add="' + item.id + '" class="flex-1 px-gutter-md py-gutter-xs rounded bg-secondary text-on-secondary font-label text-label-lg hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">' +
+                '<span data-design-text-token="label-lg">Add to Bill</span>' +
+              '</button>' +
+            '</div>';
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll('[data-dec]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-dec');
+            if (cardCounts[id] > 1) {
+              cardCounts[id] -= 1;
+              document.getElementById('qty-' + id).textContent = String(cardCounts[id]);
+            }
+          });
+        });
+
+        grid.querySelectorAll('[data-inc]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-inc');
+            if (cardCounts[id] < MAX_QTY) {
+              cardCounts[id] += 1;
+              document.getElementById('qty-' + id).textContent = String(cardCounts[id]);
+            }
+          });
+        });
+
+        grid.querySelectorAll('[data-add]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-add');
+            const item = MENU_ITEMS.find(function (m) { return m.id === id; });
+            const addQty = cardCounts[id];
+            const existing = cart.find(function (c) { return c.id === id; });
+            if (existing) {
+              existing.qty = Math.min(MAX_QTY, existing.qty + addQty);
+            } else {
+              cart.push({ id: item.id, name: item.name, price: item.price, qty: addQty });
+            }
+            saveCart(cart);
+            renderCart();
+            showToast('Added ' + addQty + 'x ' + item.name + ' to bill');
+          });
+        });
+      }
+
+      function renderCart() {
+        const container = document.getElementById('cart-items-container');
+        const totalCount = cart.reduce(function (s, i) { return s + i.qty; }, 0);
+        document.getElementById('header-cart-count').textContent = String(totalCount);
+
+        const checkoutBtn = document.getElementById('checkout-btn');
+        if (cart.length === 0) {
+          container.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant py-gutter-lg text-center" data-design-text-token="body-md">Your thali is empty — add items to start billing.</p>';
+          document.getElementById('bill-subtotal').textContent = '₹0.00';
+          document.getElementById('bill-gst').textContent = '₹0.00';
+          document.getElementById('bill-total').textContent = '₹0.00';
+          checkoutBtn.disabled = true;
+          return;
+        }
+
+        checkoutBtn.disabled = false;
+        container.innerHTML = '';
+        let subtotal = 0;
+
+        cart.forEach(function (c) {
+          const lineTotal = c.price * c.qty;
+          subtotal += lineTotal;
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-light-outline-variant/60';
+          row.innerHTML =
+            '<div class="flex-1 min-w-0">' +
+              '<p class="font-label text-label-md text-light-on-surface truncate" data-design-text-token="label-md">' + c.name + '</p>' +
+              '<p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Qty: ' + c.qty + ' × ₹' + c.price + '</p>' +
+            '</div>' +
+            '<span class="font-label text-label-md text-light-on-surface tabular-nums shrink-0">₹' + lineTotal.toFixed(2) + '</span>' +
+            '<button type="button" data-remove="' + c.id + '" class="text-danger hover:opacity-75 px-gutter-xs font-label text-label-lg" aria-label="Remove ' + c.name + '">×</button>';
+          container.appendChild(row);
+        });
+
+        container.querySelectorAll('[data-remove]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const id = btn.getAttribute('data-remove');
+            cart = cart.filter(function (c) { return c.id !== id; });
+            saveCart(cart);
+            renderCart();
+          });
+        });
+
+        const gst = subtotal * 0.05;
+        const grand = subtotal + gst;
+        document.getElementById('bill-subtotal').textContent = formatINR(subtotal);
+        document.getElementById('bill-gst').textContent = formatINR(gst);
+        document.getElementById('bill-total').textContent = formatINR(grand);
+      }
+
+      document.getElementById('clear-cart-btn').addEventListener('click', function () {
+        cart = [];
+        saveCart(cart);
+        renderCart();
+        showToast('Bill cleared');
+      });
+
+      const modal = document.getElementById('checkout-modal');
+      document.getElementById('checkout-btn').addEventListener('click', function () {
+        if (cart.length === 0) return;
+        const now = new Date();
+        document.getElementById('modal-timestamp').textContent = now.toLocaleString('en-IN');
+        const list = document.getElementById('modal-items');
+        list.innerHTML = '';
+        let sub = 0;
+        cart.forEach(function (c) {
+          const lt = c.price * c.qty;
+          sub += lt;
+          const div = document.createElement('div');
+          div.className = 'flex justify-between font-body text-body-sm text-light-on-surface';
+          div.innerHTML = '<span>' + c.qty + 'x ' + c.name + '</span><span class="tabular-nums">' + formatINR(lt) + '</span>';
+          list.appendChild(div);
+        });
+        const gst = sub * 0.05;
+        document.getElementById('modal-subtotal').textContent = formatINR(sub);
+        document.getElementById('modal-gst').textContent = formatINR(gst);
+        document.getElementById('modal-total').textContent = formatINR(sub + gst);
+        modal.classList.remove('hidden');
+      });
+
+      document.getElementById('close-modal-btn').addEventListener('click', function () {
+        modal.classList.add('hidden');
+      });
+
+      document.getElementById('confirm-bill-btn').addEventListener('click', function () {
+        cart = [];
+        saveCart(cart);
+        renderCart();
+        modal.classList.add('hidden');
+        showToast('Bill settled & ready for next order');
+      });
+
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      if (mobileBtn && mobileNav) {
+        mobileBtn.addEventListener('click', function () {
+          mobileNav.classList.toggle('hidden');
+        });
+      }
+
+      const addDishModal = document.getElementById('add-dish-modal');
+      const openAddDishBtn = document.getElementById('open-add-dish-btn');
+      const closeAddDishBtn = document.getElementById('close-add-dish-btn');
+      const addDishForm = document.getElementById('add-dish-form');
+      const dishCountBadge = document.getElementById('dish-count-badge');
+
+      if (openAddDishBtn && addDishModal) {
+        openAddDishBtn.addEventListener('click', function () {
+          addDishModal.classList.remove('hidden');
+          const nameInput = document.getElementById('new-dish-name');
+          if (nameInput) nameInput.focus();
+        });
+      }
+
+      if (closeAddDishBtn && addDishModal) {
+        closeAddDishBtn.addEventListener('click', function () {
+          addDishModal.classList.add('hidden');
+        });
+      }
+
+      if (addDishForm) {
+        addDishForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = document.getElementById('new-dish-name').value.trim();
+          const desc = document.getElementById('new-dish-desc').value.trim();
+          const price = parseFloat(document.getElementById('new-dish-price').value);
+          const isVeg = document.getElementById('new-dish-veg').value === 'true';
+          if (!name || !desc || isNaN(price) || price <= 0) return;
+          const newId = 'b' + (MENU_ITEMS.length + 1);
+          MENU_ITEMS.push({
+            id: newId,
+            name: name,
+            description: desc,
+            price: price,
+            veg: isVeg,
+            image: isVeg ? 'https://lh3.googleusercontent.com/aida/ALJJyrC5nx9ipgNABRAIne7ry01TqE24wTnDviA1zYteFWRIEquy-wZ1OpnH7UB_OMF0MvS0QhpGtnxCopfIt-EaN8-FW-1RwhbXsiz0g7-W1eZJiY8IkNMgaddKeAZsIyJdkpOEiiw3jW0vnbKVdSavnPW2Urr5NyYStBuhi4byOYeUBTlmPugXCqxD0u_s87PtkDfoT8e3j834kqB01QIOsKnalN470gAKtFyCpBXi-W_bc8Odhg' : 'https://lh3.googleusercontent.com/aida/ALJJyrCaHKTX8SGj-zD1kTnPPu796yzyp-dZThS37yQRHj__wm3vIYZ1tzOftn6qCLbVAy_u3JYHndslCJHhWuLChOhhFWWA7gTvnHKTLqj-DnE4aiXq-866sxQwZGO_0dFnNrhHgTP68B0N5YsbLTdUroLfq-BsAEIB77pMq2K10WU8H7Qdz-9SVj8adFVCwC-FPxQbt4FEyCsd-cTUglwGIpGU3PUzDN6CJQ8mqttzIXOsMNSDaAM'
+          });
+          cardCounts[newId] = 1;
+          if (dishCountBadge) {
+            dishCountBadge.textContent = MENU_ITEMS.length + ' Breakfast Items';
+          }
+          renderMenu();
+          addDishForm.reset();
+          addDishModal.classList.add('hidden');
+          showToast(name + ' added to Breakfast Menu');
+        });
+      }
+
+      renderMenu();
+      renderCart();
+    })();
+  </script>
+
+
+</body></html>
